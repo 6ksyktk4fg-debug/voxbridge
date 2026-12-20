@@ -1,4 +1,4 @@
-# Référence locale / production.
+# Exemple de déploiement Docker Compose (données persistées dans ./data).
 services:
   voxbridge:
     build: .

@@ -661,7 +661,7 @@ class Services:
     bot_running: bool = False
     background: list[asyncio.Task[Any]] = field(default_factory=list)
     # Renseigné par le runner : permet aux routes HTTP de pousser des boutons Telegram
-    # dans la même session que le bot (clavier Acti -> /anonq).
+    # dans la même session que le bot (routes clavier -> /anonq).
     bot_service: Any = None
 
     @property

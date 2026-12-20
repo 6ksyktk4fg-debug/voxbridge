@@ -1,5 +1,10 @@
 # Politique de sécurité
 
+## Versions supportées
+
+Seule la branche `main` (dernière version) reçoit des correctifs de sécurité.
+Il n'existe pas de ligne de versions antérieures maintenue.
+
 ## Signaler une vulnérabilité
 
 Merci de **ne pas** ouvrir d'issue publique pour une vulnérabilité.

@@ -12,4 +12,7 @@ data/
 *.sqlite
 *.log
 *.bak
+*.mp3
+*.ogg
+.coverage
 static/icons/*.png

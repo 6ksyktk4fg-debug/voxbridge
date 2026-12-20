@@ -1,4 +1,4 @@
-"""Tous les libellés du bot Jérôme (français, un emoji par ligne maximum)."""
+"""Tous les libellés du bot VoxBridge (français, un emoji par ligne maximum)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from typing import Any
 
 from ..constants import lang_flag, lang_label
 
-BOT_NAME = "Jérôme"
+BOT_NAME = "VoxBridge"
 
 UNAUTHORIZED = "⛔ Accès non autorisé."
 PROCESSING = "🎙️ Traitement…"
@@ -30,7 +30,7 @@ JOB_NOT_FOUND = "Demande introuvable ou expirée."
 DONE_SUFFIX = "✅ Audio généré."
 
 HELP = (
-    "ℹ️ Jérôme traduit vos messages avec votre voix.\n"
+    "ℹ️ VoxBridge traduit vos messages avec votre voix.\n"
     "Envoyez un vocal ou un texte : il est transcrit, traduit puis lu.\n"
     "/langue — langue cible\n"
     "/source — langue source\n"

@@ -762,7 +762,7 @@ async def cb_anon_cancel(cb: CallbackQuery, service: BotService) -> None:
 
 @router.callback_query(F.data.startswith("war:"))
 async def cb_wa_room(cb: CallbackQuery, service: BotService) -> None:
-    """Clavier Acti /waq : envoi de la note vocale traduite dans WhatsApp."""
+    """Route clavier /waq : envoi de la note vocale traduite dans WhatsApp."""
     await cb.answer()
     try:
         idx = int((cb.data or "war:0").split(":", 1)[1])

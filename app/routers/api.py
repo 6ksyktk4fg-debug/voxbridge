@@ -286,7 +286,7 @@ async def link_audio_fmt(
     if not path.name or not path.exists():
         raise HTTPException(404, "Audio expiré (purge après 24 h).")
     media = "audio/ogg" if fmt == "ogg" else "audio/mpeg"
-    return FileResponse(path, media_type=media, filename=f"jerome-{audio_id[:8]}.{fmt}")
+    return FileResponse(path, media_type=media, filename=f"voxbridge-{audio_id[:8]}.{fmt}")
 
 
 @link_router.get("/audio/{audio_id}")
@@ -304,7 +304,7 @@ async def link_audio(request: Request, audio_id: str, sig: str = Query("")) -> F
     path = Path(row["path_mp3"])
     if not path.exists():
         raise HTTPException(404, "Audio expiré (purge après 24 h).")
-    return FileResponse(path, media_type="audio/mpeg", filename=f"jerome-{audio_id[:8]}.mp3")
+    return FileResponse(path, media_type="audio/mpeg", filename=f"voxbridge-{audio_id[:8]}.mp3")
 
 
 @link_router.post("/tr", dependencies=[Depends(require_link_token)])
@@ -355,12 +355,12 @@ async def _send_telegram_audio(res: Any, settings: Any) -> str | None:
             r1 = await client.post(
                 f"{base}/sendVoice",
                 data={"chat_id": chat, "caption": caption},
-                files={"voice": ("jerome.ogg", ogg, "audio/ogg")},
+                files={"voice": ("voxbridge.ogg", ogg, "audio/ogg")},
             )
             r2 = await client.post(
                 f"{base}/sendAudio",
-                data={"chat_id": chat, "title": f"Jérôme — {res.target_lang}"},
-                files={"audio": ("jerome.mp3", mp3, "audio/mpeg")},
+                data={"chat_id": chat, "title": f"VoxBridge — {res.target_lang}"},
+                files={"audio": ("voxbridge.mp3", mp3, "audio/mpeg")},
             )
         except httpx.HTTPError as exc:
             return f"Envoi Telegram impossible : {type(exc).__name__}"
@@ -445,7 +445,7 @@ async def _tr_core(
         content=data,
         media_type="audio/mpeg",
         headers={
-            "Content-Disposition": f'inline; filename="jerome-{res.target_lang}.mp3"',
+            "Content-Disposition": f'inline; filename="voxbridge-{res.target_lang}.mp3"',
             "Cache-Control": "no-store",
         },
     )
@@ -510,7 +510,7 @@ async def quick(
         content=data,
         media_type=media,
         headers={
-            "Content-Disposition": f'inline; filename="jerome-{res.target_lang}.{fmt}"',
+            "Content-Disposition": f'inline; filename="voxbridge-{res.target_lang}.{fmt}"',
             "Cache-Control": "no-store",
         },
     )
@@ -521,7 +521,7 @@ def pipeline_error_payload(exc: PipelineError) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Clavier iOS (Acti) : texte saisi -> vocal anonymisé vers Signal / WhatsApp
+# Clavier iOS / raccourcis : texte saisi -> vocal anonymisé vers Signal / WhatsApp
 # ---------------------------------------------------------------------------
 def _anon_keyboard(rooms: list[dict[str, str]], max_items: int = 10) -> dict[str, Any]:
     rows: list[list[dict[str, str]]] = [
@@ -584,21 +584,21 @@ async def anonq(
     except httpx.HTTPError:
         return Response("⚠ Telegram injoignable.", media_type="text/plain; charset=utf-8")
     return Response(
-        "✅ Texte reçu — choisis le salon dans Telegram (Jérôme).",
+        "✅ Texte reçu — choisis le salon dans Telegram (VoxBridge).",
         media_type="text/plain; charset=utf-8",
     )
 
 
 # ---------------------------------------------------------------------------
-# Clavier iOS (Acti) : texte saisi -> traduction es-DO -> note vocale WhatsApp
+# Clavier iOS / raccourcis : texte saisi -> traduction -> note vocale WhatsApp
 # avec la voix du propriétaire (pas d'anonymisation : le pont envoie depuis son compte)
 # ---------------------------------------------------------------------------
 def _wa_keyboard(rooms: list[dict[str, str]], max_items: int = 40) -> dict[str, Any]:
     """Boutons : conversations WhatsApp (route clavier /waq).
 
-    Deux boutons par ligne : le nombre de conversations pontées dépasse la dizaine
-    (22 salons constatés), et une limite à 10 boutons sur une seule colonne masquait
-    silencieusement les contacts dont le nom vient après le 10e (« Gloria Daribel »).
+    Deux boutons par ligne : au-delà d'une dizaine de conversations pontées, une
+    seule colonne limitée à 10 boutons masque silencieusement les contacts dont le
+    nom vient après le 10e (« Alice Martin »).
     """
     pairs: list[list[dict[str, str]]] = []
     for i, r in enumerate(rooms[:max_items]):
@@ -618,7 +618,7 @@ async def waq(
     token: str = Query(""),
     t: str = Query(""),
 ) -> Response:
-    """Clavier Acti : texte -> traduction -> proposition d'envoi WhatsApp.
+    """Clavier iOS : texte -> traduction -> proposition d'envoi WhatsApp.
 
     La traduction part **tout de suite** (chemin du pipeline, donc même prompt et même
     variante que /tr : aucun crédit TTS) et le choix du destinataire est poussé dans
@@ -682,8 +682,8 @@ async def waq(
         "chat_id": tg_id,
         "text": (
             "⌨️ Clavier → WhatsApp\n"
-            f"FR : « {text[:400]} »\n"
-            f"ES : « {translation[:400]} »\n\n"
+            f"Source : « {text[:400]} »\n"
+            f"Traduit ({target}) : « {translation[:400]} »\n\n"
             "Choisis la conversation WhatsApp qui recevra ce vocal (ta voix) :"
         ),
         "reply_markup": _wa_keyboard(rooms),
@@ -699,6 +699,6 @@ async def waq(
     except httpx.HTTPError:
         return Response("⚠ Telegram injoignable.", media_type="text/plain; charset=utf-8")
     return Response(
-        "✅ Traduit — choisis la conversation WhatsApp dans Telegram (Jérôme).",
+        "✅ Traduit — choisis la conversation WhatsApp dans Telegram (VoxBridge).",
         media_type="text/plain; charset=utf-8",
     )

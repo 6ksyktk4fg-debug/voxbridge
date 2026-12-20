@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com/v1"
     translate_provider: str = "deepseek"
+    # Noms de modèles par défaut (production 2026) : vérifiez les identifiants de
+    # modèles disponibles chez votre fournisseur et ajustez si besoin.
     translate_model: str = "deepseek-flash"
     translate_model_fallback: str = "deepseek-v4-pro"
     openai_translate_model: str = "gpt-4o-mini"
@@ -35,6 +37,7 @@ class Settings(BaseSettings):
     elevenlabs_api_key: str = ""
     eleven_voice_id_own: str = ""
     eleven_voice_id_other: str = ""
+    # Idem pour les modèles ElevenLabs : vérifiez les identifiants chez le fournisseur.
     eleven_tts_model: str = "eleven_v4"
     eleven_tts_model_stable: str = "eleven_multilingual_v2"
     eleven_tts_model_fast: str = "eleven_flash_v2_5"

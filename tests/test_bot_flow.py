@@ -167,7 +167,7 @@ async def test_clone_too_short_message(services, providers, fake_bot) -> None:
 async def test_commands_texts(services, providers) -> None:
     bot_service = BotService(services)
     welcome = await bot_service.cmd_start(OWNER_ID)
-    assert "Jérôme" in welcome and "vérification" in welcome
+    assert "VoxBridge" in welcome and "vérification" in welcome
     assert "express" in await bot_service.toggle_mode(OWNER_ID)
     assert "voix neutre" in await bot_service.toggle_voice(OWNER_ID)
     assert "Anglais" in await bot_service.set_target(OWNER_ID, "en")

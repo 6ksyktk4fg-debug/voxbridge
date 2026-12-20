@@ -1,1 +1,1 @@
-"""Bot Telegram « Jérôme » (aiogram 3, long polling)."""
+"""Bot Telegram « VoxBridge » (aiogram 3, long polling)."""

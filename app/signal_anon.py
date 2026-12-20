@@ -72,9 +72,9 @@ class SignalAnon:
         # Le clone n'est jamais utilisé pour /anon (voix étrangère).
         self.own_voice_id = own_voice_id or ""
         # Libellés des comptes du pont, indexés par ACI (`@signal_<aci>` → « compte 2 »).
-        # Deux numéros Signal coexistent sur le même pont : sans suffixe, le même contact
-        # apparaît deux fois avec le même nom et l'utilisateur ne sait pas quel numéro
-        # enverra. Les ACI sont lus dans les logs du pont (`list-logins`).
+        # Plusieurs comptes Signal peuvent coexister sur le même pont : sans suffixe,
+        # le même contact apparaît deux fois avec le même nom et l'utilisateur ne sait
+        # pas quel compte enverra. Les ACI sont lus dans les logs du pont (`list-logins`).
         self.account_labels = {
             (k or "").strip().lower(): v.strip()
             for k, v in (account_labels or {}).items()
@@ -224,7 +224,7 @@ class SignalAnon:
         Le pont peut porter plusieurs numéros : chaque portail est rattaché au login qui
         l'a créé (`portal.receiver` côté pont), donc l'envoi part du bon numéro. On ajoute
         le libellé du compte au nom (« Saas · compte 2 ») pour que le choix soit explicite
-        quand un contact existe sur les deux numéros.
+        quand un contact existe sur plusieurs comptes.
         """
         wanted = (network or "all").strip().lower()
         if wanted == "whatsapp":
@@ -319,7 +319,7 @@ class SignalAnon:
         `voice_id`/`language` permettent la **voix du propriétaire** dans la langue
         cible (route clavier /waq : espagnol dominicain avec sa voix). `tempo` applique
         le même `atempo` que le pipeline (TTS_SPEED_MODE=post), sinon la voix ne sonne
-        pas comme dans Jérôme.
+        pas comme dans le bot.
         """
         if self.tts is None:
             raise SignalAnonError("Signal : TTS non configuré")

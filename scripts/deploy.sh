@@ -20,18 +20,14 @@ if ! docker image inspect "${IMAGE}" >/dev/null 2>&1; then
   docker build -t "${IMAGE}" .
 fi
 
-# Si le homeserver Matrix (optionnel) n'est pas joignable en DNS depuis le
-# conteneur, on le résout sur l'hôte et on l'injecte en /etc/hosts.
-MATRIX_HOST=$(sed -n 's|^MATRIX_HS=https://\([^:/]*\).*|\1|p' "${ENV_FILE}" | head -1)
-MATRIX_IP=""
-if [[ -n "${MATRIX_HOST}" ]]; then
-  MATRIX_IP=$(getent hosts "${MATRIX_HOST}" | awk '{print $1}' | head -1)
-fi
+# Hôtes supplémentaires à injecter en /etc/hosts du conteneur (optionnel), au
+# format « hote:ip » séparés par des espaces — utile si un service joignable par
+# l'application (ex. un homeserver auto-hébergé) n'est pas résolu par le DNS du
+# conteneur. Exemple : EXTRA_HOSTS="matrix.example.com:192.0.2.10"
 ADD_HOST_ARGS=()
-if [[ -n "${MATRIX_HOST}" && -n "${MATRIX_IP}" ]]; then
-  ADD_HOST_ARGS=(--add-host "${MATRIX_HOST}:${MATRIX_IP}")
-  echo "Homeserver Matrix : ${MATRIX_HOST} -> ${MATRIX_IP}"
-fi
+for entry in ${EXTRA_HOSTS:-}; do
+  ADD_HOST_ARGS+=(--add-host "${entry}")
+done
 
 mkdir -p "${DATA_ROOT}/audio"
 chown -R "${APP_UID}:${APP_UID}" "${DATA_ROOT}" 2>/dev/null || true

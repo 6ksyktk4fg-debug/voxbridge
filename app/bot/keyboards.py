@@ -96,8 +96,8 @@ def speed_keyboard(current: float) -> InlineKeyboardMarkup:
 def anon_keyboard(rooms: list[dict[str, str]], max_items: int = 20) -> InlineKeyboardMarkup:
     """Boutons : une conversation Signal par ligne (index dans la session).
 
-    20 lignes : avec deux numéros pontés, les contacts Signal ne doivent pas être coupés
-    par la limite quand les portails WhatsApp occupent la fin de la liste.
+    20 lignes : les contacts Signal ne doivent pas être coupés par la limite quand
+    les portails WhatsApp occupent la fin de la liste.
     """
     rows = [
         [InlineKeyboardButton(text=f"🎭 {r['name'][:32]}", callback_data=f"anr:{i}")]
