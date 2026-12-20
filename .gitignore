@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+data/
+*.db
+*.sqlite
+*.log
+*.bak
+static/icons/*.png
