@@ -1,0 +1,17 @@
+# Exemple de déploiement Docker Compose (données persistées dans ./data).
+services:
+  voxbridge:
+    build: .
+    image: voxbridge:latest
+    container_name: voxbridge
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:8089:8080"
+    volumes:
+      - ./data:/data
+    mem_limit: 512m
+    cpus: 1.0

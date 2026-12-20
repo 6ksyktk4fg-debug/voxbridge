@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VoxBridge">
+  <title>VoxBridge</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Écran d'accès -->
+  <section id="auth" class="screen" hidden>
+    <div class="auth-card">
+      <h1>VoxBridge</h1>
+      <p class="muted">Saisissez votre jeton d'accès web.</p>
+      <form id="auth-form">
+        <input id="auth-token" type="password" autocomplete="current-password" placeholder="Jeton d'accès" required>
+        <button type="submit" class="primary">Entrer</button>
+      </form>
+      <p id="auth-error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <section id="app" class="screen" hidden>
+    <header class="top">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="translate" role="tab">Traduire</button>
+        <button class="tab" data-tab="conversation" role="tab">Conversation</button>
+      </nav>
+      <button id="logout" class="ghost" title="Changer de jeton" aria-label="Déconnexion">⎋</button>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- Onglet Traduire -->
+    <main id="tab-translate" class="tab-panel">
+      <div class="row">
+        <label>De
+          <select id="source-lang"></select>
+        </label>
+        <label>Vers
+          <select id="target-lang"></select>
+        </label>
+      </div>
+      <div class="row toggles">
+        <div class="seg" id="mode-seg">
+          <button data-v="verify" class="on">Vérification</button>
+          <button data-v="express">Express</button>
+        </div>
+        <div class="seg" id="voice-seg">
+          <button data-v="own" class="on">Ma voix</button>
+          <button data-v="other">Neutre</button>
+        </div>
+      </div>
+
+      <div class="mic-wrap">
+        <button id="mic" class="mic" aria-label="Maintenir pour parler">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+        </button>
+        <p id="mic-hint" class="muted">Maintenez pour parler</p>
+      </div>
+
+      <form id="text-form" class="text-form">
+        <textarea id="text-input" rows="2" placeholder="…ou tapez un texte"></textarea>
+        <button type="submit" class="primary">Traduire</button>
+      </form>
+
+      <article id="result" class="card" hidden>
+        <p class="label">Entendu <span id="r-src"></span></p>
+        <p id="r-transcript" class="transcript"></p>
+        <p class="label">Traduction <span id="r-tgt"></span></p>
+        <textarea id="r-translation" rows="3"></textarea>
+        <p id="r-timings" class="muted small"></p>
+        <div class="actions">
+          <button id="btn-generate" class="primary">🔊 Générer l'audio</button>
+        </div>
+        <div id="player" hidden>
+          <audio id="audio" controls preload="auto"></audio>
+          <div class="actions">
+            <button id="btn-share">Partager</button>
+            <a id="btn-download" class="button" download>Télécharger</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Onglet Conversation -->
+    <main id="tab-conversation" class="tab-panel" hidden>
+      <div class="row">
+        <label>Moi
+          <select id="conv-a"></select>
+        </label>
+        <label>Interlocuteur
+          <select id="conv-b"></select>
+        </label>
+      </div>
+      <p id="turn" class="turn"></p>
+      <div class="mic-wrap">
+        <button id="conv-mic" class="mic" aria-label="Maintenir pour parler">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>
+        </button>
+        <p class="muted">Maintenez pour parler</p>
+      </div>
+      <div class="actions center">
+        <button id="conv-reset" class="ghost">Remettre le tour à moi</button>
+      </div>
+      <ol id="conv-log" class="conv-log"></ol>
+    </main>
+
+    <div id="status" class="status" hidden></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
