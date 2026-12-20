@@ -1,5 +1,5 @@
 -r requirements.txt
 pytest>=8
-respx>=0.21
+respx>=0.23.1
 anyio>=4
 ruff>=0.6
